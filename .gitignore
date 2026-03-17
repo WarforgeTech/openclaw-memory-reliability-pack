@@ -1,0 +1,5 @@
+.artifacts/
+.DS_Store
+openclaw-memory-pack-debug-*.txt
+*.zip
+*.zip.sha256
