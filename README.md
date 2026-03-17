@@ -46,6 +46,38 @@ Helpful but optional:
 
 - embeddings enabled for semantic memory support
 
+## Why OpenClaw Struggles To Remember
+
+In practice, OpenClaw can struggle with memory and tasks for a few technical reasons:
+
+- state given in normal conversation is not always turned into durable canonical files immediately
+- fresh sessions can rely too heavily on fuzzy semantic recall instead of the newest current state
+- task state can be ambiguous when there is no clear canonical split between open work and closed work
+- recommendation answers can drift because the agent answers from recent conversation or embeddings instead of reading an authoritative workspace file first
+
+That means a user can tell OpenClaw something important, get a correct answer once, and then get a weaker or inconsistent answer later.
+
+## What This Pack Does Technically
+
+This pack fixes that by changing the storage and retrieval path, not by replacing OpenClaw.
+
+Specifically, it introduces:
+
+- `PROJECTS.md` as the canonical source for project priorities, focus, goals, status, and allocation
+- `TASKS.md` as the canonical source for open and closed tasks
+- `MEMORY.md` as the canonical source for durable facts and explicit remember-requests
+- a managed block in `AGENTS.md` that tells OpenClaw to update those files before replying when new state is given
+- retrieval rules that tell OpenClaw to read the correct canonical file before answering project, task, focus, or memory questions
+
+In other words:
+
+- current canonical file state wins over fuzzy recall
+- open-task questions read open tasks only
+- completed tasks stay in the closed section unless the user explicitly asks about completed work
+- fresh-session answers are anchored to durable workspace state instead of chat history alone
+
+The verifier then tests that behavior with real agent calls so you are not relying on the bot simply claiming it worked.
+
 ## The Recommended Install Flow
 
 This is the safest path:
